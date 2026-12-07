@@ -1,0 +1,69 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "RØDECaster Video auswählen",
+        "description": "Im Netzwerk gefunden: {count} Gerät(e). Wähle deinen RØDECaster Video aus oder gib die IP-Adresse manuell ein.",
+        "data": {
+          "device": "Gerät"
+        }
+      },
+      "manual": {
+        "title": "RØDECaster Video manuell verbinden",
+        "description": "IP-Adresse des RØDECaster Video. Tipp: im Router eine feste IP für das Gerät vergeben.",
+        "data": {
+          "host": "IP-Adresse",
+          "port": "Port",
+          "name": "Name"
+        },
+        "data_description": {
+          "host": "z. B. 192.168.1.50 (Einstellungen → Netzwerk am Gerät)",
+          "port": "Standard: 10024"
+        }
+      },
+      "reconfigure": {
+        "title": "RØDECaster Video ändern",
+        "description": "Aktuell verbunden mit {current}. Im Netzwerk gefunden: {count} Gerät(e). Wähle den RØDECaster aus, mit dem sich Home Assistant verbinden soll.",
+        "data": {
+          "device": "Gerät"
+        }
+      },
+      "reconfigure_manual": {
+        "title": "RØDECaster Video ändern",
+        "description": "IP-Adresse des RØDECaster Video. Tipp: im Router eine feste IP für das Gerät vergeben.",
+        "data": {
+          "host": "IP-Adresse",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "z. B. 192.168.1.50 (Einstellungen → Netzwerk am Gerät)",
+          "port": "Standard: 10024"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Keine Verbindung möglich. Ist das Gerät eingeschaltet und im selben Netzwerk?",
+      "unknown": "Unerwarteter Fehler"
+    },
+    "abort": {
+      "already_configured": "Dieser RØDECaster ist bereits eingerichtet.",
+      "reconfigure_successful": "Gespeichert – Home Assistant verbindet sich jetzt mit dem ausgewählten Gerät."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "online": {
+        "name": "Online"
+      },
+      "recording": {
+        "name": "Aufnahme"
+      },
+      "streaming": {
+        "name": "Livestream"
+      },
+      "on_air": {
+        "name": "On Air"
+      }
+    }
+  }
+}
