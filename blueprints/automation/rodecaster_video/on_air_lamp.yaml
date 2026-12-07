@@ -1,0 +1,64 @@
+blueprint:
+  name: RØDECaster Video – ON AIR Lampe
+  description: >
+    Schaltet eine ON-AIR-Lampe (z. B. Zigbee-Schalter) ein, solange der
+    RØDECaster Video aufnimmt (oder streamt), und wieder aus, wenn die
+    Aufnahme endet oder das Gerät ausgeschaltet wird.
+  domain: automation
+  input:
+    trigger_sensor:
+      name: Status-Sensor
+      description: >
+        Sensor "Aufnahme" = Lampe nur bei Aufnahme,
+        Sensor "On Air" = Lampe bei Aufnahme ODER Livestream.
+      selector:
+        entity:
+          filter:
+            - integration: rodecaster_video
+              domain: binary_sensor
+    lamp:
+      name: ON-AIR-Lampe
+      description: Schalter oder Licht, an dem die Lampe hängt.
+      selector:
+        target:
+          entity:
+            - domain: [switch, light, input_boolean]
+    off_delay:
+      name: Ausschaltverzögerung
+      description: Lampe erst ausschalten, wenn der Status so lange "aus" ist.
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 60
+          unit_of_measurement: s
+
+mode: restart
+
+triggers:
+  - trigger: state
+    entity_id: !input trigger_sensor
+    to: "on"
+    id: "on"
+  - trigger: state
+    entity_id: !input trigger_sensor
+    to: ["off", "unavailable"]
+    for:
+      seconds: !input off_delay
+    id: "off"
+  - trigger: homeassistant
+    event: start
+    id: sync
+
+actions:
+  - choose:
+      - conditions:
+          - condition: state
+            entity_id: !input trigger_sensor
+            state: "on"
+        sequence:
+          - action: homeassistant.turn_on
+            target: !input lamp
+    default:
+      - action: homeassistant.turn_off
+        target: !input lamp
