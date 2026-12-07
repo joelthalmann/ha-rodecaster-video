@@ -1,0 +1,14 @@
+{
+  "domain": "rodecaster_video",
+  "name": "RØDECaster Video",
+  "codeowners": [
+    "@joelthalmann"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/joelthalmann/ha-rodecaster-video",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/joelthalmann/ha-rodecaster-video/issues",
+  "requirements": [],
+  "version": "1.1.0"
+}

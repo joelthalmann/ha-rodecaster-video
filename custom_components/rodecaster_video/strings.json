@@ -1,0 +1,69 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Select RØDECaster Video",
+        "description": "Found on your network: {count} device(s). Pick your RØDECaster Video or enter the IP address manually.",
+        "data": {
+          "device": "Device"
+        }
+      },
+      "manual": {
+        "title": "Connect RØDECaster Video manually",
+        "description": "IP address of the RØDECaster Video. Tip: give the device a fixed IP in your router.",
+        "data": {
+          "host": "IP address",
+          "port": "Port",
+          "name": "Name"
+        },
+        "data_description": {
+          "host": "e.g. 192.168.1.50 (Settings → Network on the device)",
+          "port": "Default: 10024"
+        }
+      },
+      "reconfigure": {
+        "title": "Change RØDECaster Video",
+        "description": "Currently connected to {current}. Found on your network: {count} device(s). Pick the RØDECaster Home Assistant should connect to.",
+        "data": {
+          "device": "Device"
+        }
+      },
+      "reconfigure_manual": {
+        "title": "Change RØDECaster Video",
+        "description": "IP address of the RØDECaster Video. Tip: give the device a fixed IP in your router.",
+        "data": {
+          "host": "IP address",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "e.g. 192.168.1.50 (Settings → Network on the device)",
+          "port": "Default: 10024"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect. Is the device switched on and on the same network?",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This RØDECaster is already configured.",
+      "reconfigure_successful": "Saved – Home Assistant now connects to the selected device."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "online": {
+        "name": "Online"
+      },
+      "recording": {
+        "name": "Recording"
+      },
+      "streaming": {
+        "name": "Streaming"
+      },
+      "on_air": {
+        "name": "On air"
+      }
+    }
+  }
+}
